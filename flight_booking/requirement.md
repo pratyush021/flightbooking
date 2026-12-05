@@ -43,3 +43,27 @@ Booking:
 5. booking status 
 6. Ticket status
 
+curl -X POST --compressed "https://api.duffel.com/air/offer_requests" \
+-H "Accept-Encoding: gzip" \
+-H "Accept: application/json" \
+-H "Content-Type: application/json" \
+-H "Duffel-Version: v2" \
+-H "Authorization: Bearer $DUFFLE_ACCESS_TOKEN" \
+-d '{
+  "data": {
+    "slices" : [
+      {
+        "origin": "NYC",
+        "destination": "ATL",
+        "departure_date": "2021-06-21"
+      },
+      {
+        "origin": "ATL",
+        "destination": "NYC",
+        "departure_date": "2021-07-21"
+      }
+    ],
+    "passengers": [{ "type": "adult" }, { "type": "adult" }, { "age": 1 }],
+    "cabin_class": "business"
+  }
+}
